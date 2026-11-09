@@ -1,0 +1,17 @@
+#!/system/bin/sh
+BASEDIR=$(dirname "$0")
+DEX="$BASEDIR"/rish_shizuku.dex
+
+if [ ! -f "$DEX" ]; then
+  echo "Cannot find $DEX"
+  exit 1
+fi
+
+if [ $(getprop ro.build.version.sdk) -ge 34 ]; then
+  if [ -w $DEX ]; then
+    chmod 400 $DEX
+  fi
+fi
+
+export RISH_APPLICATION_ID="com.antigravity.mobile"
+/system/bin/app_process -Djava.class.path="$DEX" /system/bin --nice-name=rish rikka.shizuku.shell.ShizukuShellLoader "$@"

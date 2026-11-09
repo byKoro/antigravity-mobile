@@ -1,0 +1,29 @@
+# Binaries and build output
+**/target/
+**/bin/
+**/gen/
+**/obj/
+*.apk
+*.class
+*.dex
+*.so
+
+# Sensitive credentials & keys
+*.keystore
+*oauth-token*
+*.key
+*.pem
+*.p12
+
+# Runtime & Temporary files
+*.log
+*.pid
+uploads/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Heavy rootfs / archives (downloaded separately)
+*.zip
+*.tar.gz
